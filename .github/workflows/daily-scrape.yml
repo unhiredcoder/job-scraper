@@ -1,0 +1,22 @@
+name: Daily job scrape
+
+on:
+  schedule:
+    - cron: "30 1 * * *" # 07:00 IST, before the 09:00 reply check
+  workflow_dispatch: # "Run workflow" button for manual runs
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scrape.py
+        env:
+          INGEST_URL: https://adijobs.vercel.app/api/ingest/jobs
+          INGEST_SECRET: ${{ secrets.INGEST_SECRET }}
