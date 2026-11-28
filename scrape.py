@@ -18,7 +18,7 @@ TERMS = ["MERN stack developer", "React developer", "Node.js developer", "Full s
 SITES = [("naukri", "Mumbai"), ("indeed", "Mumbai, Maharashtra"), ("linkedin", "Mumbai, Maharashtra")]
 
 STACK = r"\b(react|reactjs|react\.js|node|nodejs|node\.js|mern|next\.?js|javascript|typescript|express)\b"
-WRONG_TITLE = r"\b(java|\.net|c#|asp\.net|salesforce|php|laravel|python|django|data|android|ios|flutter|sap|qa|test|devops|ai|ml|blockchain|web ?3)\b"
+WRONG_TITLE = r"(?<!\w)(java|\.net|dotnet|c#|asp\.net|salesforce|php|laravel|python|django|data|android|ios|flutter|sap|qa|test|devops|ai|ml|blockchain|web ?3|intern|internship|trainee)(?!\w)"
 SENIOR = r"\b(senior|sr\.?|lead|principal|architect|manager|head|staff|director|vp)\b"
 HIGH_EXP = r"\b([4-9]|1[0-9])\s*(\+|-|to)?\s*\d*\s*(years|yrs)\b"
 OTHER_CITY = r"\b(delhi|faridabad|gurgaon|gurugram|noida|bangalore|bengaluru|pune|hyderabad|chennai|kolkata|ahmedabad|indore|navi mumbai|thane)\b"
@@ -39,7 +39,7 @@ def scrape() -> pd.DataFrame:
                 df = scrape_jobs(
                     site_name=[site], search_term=term, location=location,
                     country_indeed="India", hours_old=HOURS_OLD, results_wanted=20,
-                    linkedin_fetch_description=True, verbose=0,
+                    fetch_description=True, verbose=0,
                 )
                 df["site"] = site
                 frames.append(df)
